@@ -1,0 +1,54 @@
+section {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--section);
+  background: var(--pumpkin);
+  color: var(--night);
+}
+
+h2 {
+  max-width: 11em;
+  font-size: clamp(2.75rem, 8vw, 6.75rem);
+  line-height: 0.95;
+}
+
+.btn {
+  --face: var(--night);
+  --edge: #a95300;
+  --ink: var(--moon);
+  margin-top: 2rem;
+
+  &:focus-visible {
+    outline-color: var(--night);
+  }
+}
+
+.chase {
+  position: relative;
+  height: clamp(13rem, 24vw, 20rem);
+  margin-top: 1rem;
+  border-bottom: 1.5rem solid var(--night);
+  background: radial-gradient(60% 90% at 50% 100%, #ffc14f, transparent);
+}
+
+app-sprite {
+  position: absolute;
+  bottom: -0.2rem;
+  left: 0;
+  height: clamp(7.5rem, 14vw, 12rem);
+  transition: transform 0.25s linear;
+}
+
+.pumpkin {
+  transform: translateX(calc(-30vw + var(--run) * 102vw));
+}
+
+.jack {
+  transform: translateX(calc(-62vw + var(--run) * 104vw));
+}
+
+.vortex {
+  bottom: 38%;
+  height: clamp(6.5rem, 12vw, 10rem);
+  transform: translateX(calc(-96vw + var(--run) * 112vw));
+}

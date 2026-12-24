@@ -1,0 +1,103 @@
+<section id="ranking">
+  <div class="wrap layout">
+    <div class="intro">
+      <h2 class="rise">Quem foi mais longe</h2>
+      <p class="lead rise">
+        Os recordes vêm direto do jogo e se atualizam sozinhos a cada 30 segundos. Bata sua marca e
+        coloque seu nome aqui.
+      </p>
+      @if (podium().length) {
+        <div class="field finder">
+          <label for="busca-jogador">Encontre um jogador</label>
+          <input
+            class="input"
+            id="busca-jogador"
+            type="search"
+            placeholder="Digite um nome"
+            autocomplete="off"
+            [value]="query()"
+            (input)="search($event)"
+          />
+        </div>
+      }
+      <p class="status" role="status">
+        @if (store.status() === 'stale') {
+          O placar não respondeu. Estes dados foram salvos em
+          {{ store.updatedAt() | date: 'dd/MM/yyyy, HH:mm' }}.
+        } @else if (store.status() === 'ready') {
+          Atualizado às {{ store.updatedAt() | date: 'HH:mm' }}.
+        }
+      </p>
+    </div>
+
+    <div class="board" [attr.aria-busy]="store.refreshing()">
+      @switch (store.status()) {
+        @case ('loading') {
+          <p class="visually-hidden">Carregando o ranking</p>
+          <div class="skeleton" aria-hidden="true">
+            @for (row of [1, 2, 3, 4, 5, 6]; track row) {
+              <span></span>
+            }
+          </div>
+        }
+        @case ('error') {
+          <div class="empty">
+            <app-sprite name="pumpkinSlide" [playing]="false" />
+            <h3>O placar tropeçou</h3>
+            <p>
+              O servidor do ranking não respondeu. O jogo continua no ar, e o placar volta assim que
+              a conexão for restabelecida.
+            </p>
+            <button
+              class="btn"
+              type="button"
+              [disabled]="store.refreshing()"
+              (click)="store.refresh()"
+            >
+              {{ store.refreshing() ? 'Tentando' : 'Tentar de novo' }}
+            </button>
+          </div>
+        }
+        @default {
+          @if (!podium().length) {
+            <div class="empty">
+              <app-sprite name="pumpkinRun" />
+              <h3>Ninguém correu ainda</h3>
+              <p>Jogue uma partida e seja o primeiro nome da lista.</p>
+            </div>
+          } @else {
+            @if (!query().trim()) {
+              <ol class="podium">
+                @for (player of podium(); track player.posicao) {
+                  <li [class]="'place-' + player.posicao">
+                    @if (player.posicao === 1) {
+                      <app-sprite name="pumpkinRun" />
+                    }
+                    <span class="name" [title]="player.nome">{{ player.nome }}</span>
+                    <span class="step">
+                      <span class="visually-hidden">{{ player.posicao }}º lugar, </span>
+                      <b aria-hidden="true">{{ player.posicao }}</b>
+                      {{ player.pontos | number }} <span class="visually-hidden">pontos</span>
+                    </span>
+                  </li>
+                }
+              </ol>
+            }
+            <ol class="rows">
+              @for (player of rows(); track player.posicao) {
+                <li>
+                  <span class="position">{{ player.posicao }}</span>
+                  <span class="name">{{ player.nome }}</span>
+                  <span class="points">{{ player.pontos | number }}</span>
+                </li>
+              }
+            </ol>
+            @if (query().trim() && !rows().length) {
+              <p class="none">Nenhum jogador com esse nome no ranking.</p>
+            }
+          }
+        }
+      }
+    </div>
+  </div>
+</section>

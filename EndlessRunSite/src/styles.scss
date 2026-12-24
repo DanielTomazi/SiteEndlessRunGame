@@ -1,0 +1,263 @@
+@use '@fontsource/lilita-one/latin-400.css';
+@use '@fontsource-variable/figtree/index.css';
+
+:root {
+  --night: #140f22;
+  --night-raised: #1f1833;
+  --night-line: #3a3056;
+  --dusk: #5d5478;
+  --mist: #b8afd0;
+  --moon: #f3eefb;
+  --pumpkin: #ff9f0a;
+  --pumpkin-deep: #e97b00;
+  --stem: #2fb457;
+  --alert: #ff8f7a;
+
+  --display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --body: 'Figtree Variable', system-ui, sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --page: 76rem;
+  --section: clamp(4.5rem, 9vw, 7.5rem);
+  --header: 4.5rem;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--night);
+  color: var(--moon);
+  font: 400 1.0625rem/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.5rem, 6.2vw, 4.75rem);
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pumpkin);
+  outline-offset: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+::selection {
+  background: var(--pumpkin);
+  color: var(--night);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.lead {
+  max-width: 56ch;
+  margin-top: 1.25rem;
+  color: var(--mist);
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--pumpkin);
+  color: var(--night);
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+/* Botões com a espessura das teclas do jogo: afundam ao toque. */
+.btn {
+  --face: var(--pumpkin);
+  --edge: #a95300;
+  --ink: var(--night);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.6rem 1.6rem 0.7rem;
+  border: 0;
+  border-radius: 0.875rem;
+  background: var(--face);
+  box-shadow: 0 5px 0 var(--edge);
+  color: var(--ink);
+  font: 400 1.125rem/1.1 var(--display);
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 0.14s var(--ease),
+    box-shadow 0.14s var(--ease),
+    filter 0.14s;
+
+  &:hover {
+    filter: brightness(1.08);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--edge);
+  }
+
+  &:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--edge);
+  }
+
+  &:disabled {
+    cursor: progress;
+    filter: saturate(0.4) brightness(0.8);
+  }
+
+  &--quiet {
+    --face: #342a50;
+    --edge: #1a1329;
+    --ink: var(--moon);
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+
+  label {
+    font-weight: 650;
+  }
+
+  small {
+    color: var(--alert);
+    font-size: 0.9375rem;
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--night-line);
+  border-radius: 0.875rem;
+  background: var(--night);
+  color: var(--moon);
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: #948bae;
+  }
+
+  &:hover {
+    border-color: var(--dusk);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--pumpkin);
+  }
+}
+
+/* Entrada ligada à rolagem. Sem suporte no navegador, o conteúdo aparece normalmente. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(3.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

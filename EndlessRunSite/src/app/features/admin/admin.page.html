@@ -1,0 +1,95 @@
+<div class="wrap page">
+  <a class="back" routerLink="/">Voltar ao site</a>
+  <h1>Administração do ranking</h1>
+
+  @if (!authenticated()) {
+    <form (submit)="login($event, password)">
+      <div class="field">
+        <label for="senha">Senha de administrador</label>
+        <input
+          #password
+          class="input"
+          id="senha"
+          type="password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="loginError()"
+          [attr.aria-describedby]="loginError() ? 'erro-senha' : null"
+        />
+        @if (loginError()) {
+          <small id="erro-senha" role="alert">Senha incorreta. Confira e tente de novo.</small>
+        }
+      </div>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  } @else {
+    <div class="toolbar">
+      <button
+        class="btn btn--quiet"
+        type="button"
+        [disabled]="store.refreshing()"
+        (click)="store.refresh()"
+      >
+        {{ store.refreshing() ? 'Atualizando' : 'Atualizar' }}
+      </button>
+      <button class="btn btn--quiet" type="button" (click)="ask({ kind: 'restore' })">
+        Restaurar todos
+      </button>
+      <button class="btn btn--quiet" type="button" (click)="logout()">Sair</button>
+    </div>
+
+    <p class="message" role="status">{{ message() }}</p>
+
+    @if (store.status() === 'error') {
+      <p class="notice">
+        O servidor do ranking não respondeu. Tente atualizar em alguns instantes.
+      </p>
+    } @else if (store.status() === 'stale') {
+      <p class="notice">
+        O servidor do ranking não respondeu. Esta é a última lista salva neste navegador.
+      </p>
+    }
+
+    <ol>
+      @for (player of store.players(); track player.posicao) {
+        <li>
+          <span class="position">{{ player.posicao }}</span>
+          <span class="name">{{ player.nome }}</span>
+          <span class="points">{{ player.pontos | number }}</span>
+          <button
+            type="button"
+            [attr.aria-label]="'Remover ' + player.nome"
+            (click)="ask({ kind: 'remove', player })"
+          >
+            Remover
+          </button>
+        </li>
+      }
+    </ol>
+
+    <dialog #confirmDialog aria-labelledby="titulo-confirmacao" (close)="pending.set(null)">
+      @if (pending(); as action) {
+        <h2 id="titulo-confirmacao">
+          {{
+            action.kind === 'remove' ? 'Remover ' + action.player.nome + '?' : 'Restaurar todos?'
+          }}
+        </h2>
+        <p>
+          @if (action.kind === 'remove') {
+            A marca de {{ action.player.pontos | number }} pontos some do ranking para todos os
+            visitantes.
+          } @else {
+            Todas as marcas removidas voltam a aparecer para todos os visitantes.
+          }
+        </p>
+        <div class="toolbar">
+          <button class="btn" type="button" [disabled]="saving()" (click)="confirm()">
+            {{ action.kind === 'remove' ? 'Remover' : 'Restaurar' }}
+          </button>
+          <button class="btn btn--quiet" type="button" (click)="confirmDialog.close()">
+            Cancelar
+          </button>
+        </div>
+      }
+    </dialog>
+  }
+</div>

@@ -1,0 +1,149 @@
+section {
+  padding-block: var(--section);
+}
+
+.screen {
+  position: relative;
+  overflow: hidden;
+  margin-top: 2rem;
+  border-radius: 1.25rem;
+  background: #3a2e5c;
+  box-shadow: 0 0 0 3px var(--night-line);
+  transition: box-shadow 0.3s;
+
+  &.live {
+    box-shadow: 0 0 0 3px var(--pumpkin);
+
+    canvas {
+      touch-action: none;
+    }
+  }
+}
+
+canvas {
+  width: 100%;
+  height: clamp(17rem, min(38vw, 50vh), 30rem);
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.score {
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--display);
+  pointer-events: none;
+
+  strong {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1;
+    color: var(--pumpkin);
+    -webkit-text-stroke: 6px var(--night);
+    paint-order: stroke fill;
+  }
+
+  span {
+    font-size: 1.0625rem;
+    -webkit-text-stroke: 4px var(--night);
+    paint-order: stroke fill;
+  }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: rgb(14 9 26 / 62%);
+  text-align: center;
+
+  p {
+    font: 400 clamp(1.75rem, 4vw, 3rem) / 1.05 var(--display);
+  }
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem clamp(2rem, 6vw, 5rem);
+  margin-top: 2rem;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.keys {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #ece6f6;
+  box-shadow:
+    0 7px 0 #9c91b6,
+    inset 0 -2px 0 #d2c9e4;
+  color: #2a2240;
+  font: 700 1rem/1 var(--body);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s,
+    background-color 0.08s;
+
+  &.space {
+    width: 8.5rem;
+  }
+
+  &.pressed,
+  &:active {
+    transform: translateY(6px);
+    background: var(--pumpkin);
+    box-shadow:
+      0 1px 0 #a95300,
+      inset 0 -2px 0 var(--pumpkin-deep);
+  }
+
+  svg {
+    width: 1.6rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.note {
+  margin-top: 1.75rem;
+  color: var(--mist);
+}
+
+@media (max-width: 40rem) {
+  canvas {
+    height: 21rem;
+  }
+
+  .control {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

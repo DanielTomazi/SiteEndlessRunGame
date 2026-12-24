@@ -1,0 +1,132 @@
+.stage {
+  position: relative;
+}
+
+.backdrop {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: linear-gradient(#2b2147 10%, #8b7fa6 78%, #140f22 78%);
+
+  /* Garante a leitura do texto sobre qualquer trecho do cenário. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(14 9 26 / 72%), rgb(14 9 26 / 30%) 45%, transparent 68%);
+  }
+}
+
+canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.9s;
+
+  &.ready {
+    opacity: 1;
+  }
+}
+
+.scroll {
+  position: relative;
+  z-index: 1;
+  margin-top: -100vh;
+  margin-top: -100lvh;
+}
+
+.hero {
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  padding-top: calc(var(--header) + clamp(1rem, 7vh, 5rem));
+}
+
+h1 {
+  max-width: 11em;
+  font-size: clamp(2.75rem, min(7.4vw, 13vh), 6.75rem);
+  line-height: 0.96;
+}
+
+.hero p {
+  max-width: 44ch;
+  margin-top: 1.25rem;
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.beat {
+  display: flex;
+  align-items: center;
+  height: 100vh;
+  height: 100lvh;
+
+  p {
+    max-width: 15em;
+    font: 400 clamp(1.9rem, 4vw, 3.5rem) / 1.12 var(--display);
+    text-wrap: balance;
+  }
+}
+
+@media (max-width: 40rem), (max-aspect-ratio: 9 / 10) {
+  .backdrop::after {
+    background: linear-gradient(rgb(14 9 26 / 72%), rgb(14 9 26 / 42%) 45%, transparent 66%);
+  }
+
+  .beat {
+    align-items: flex-start;
+    padding-top: calc(var(--header) + 5vh);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .beat {
+      view-timeline: --beat;
+    }
+
+    .beat p {
+      animation: beat linear both;
+      animation-timeline: --beat;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+
+@keyframes beat {
+  0%,
+  30% {
+    opacity: 0;
+    translate: 0 4rem;
+  }
+  42%,
+  58% {
+    opacity: 1;
+    translate: 0;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    translate: 0 -4rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .actions {
+    gap: 0.75rem;
+
+    .btn {
+      padding-inline: 1rem;
+      font-size: 1.0625rem;
+    }
+  }
+}

@@ -1,0 +1,53 @@
+<section id="fale-conosco">
+  <div class="wrap layout">
+    <div>
+      <h2 class="rise">Conte o que achou da corrida</h2>
+      <p class="lead rise">
+        Sua mensagem abre pronta no GitHub do projeto. Basta revisar e publicar. Ela fica visível
+        para todos, então não inclua dados pessoais.
+      </p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="contato-nome">Nome</label>
+        <input
+          class="input"
+          id="contato-nome"
+          formControlName="name"
+          autocomplete="name"
+          maxlength="80"
+          [attr.aria-invalid]="invalid('name')"
+          [attr.aria-describedby]="invalid('name') ? 'erro-nome' : null"
+        />
+        @if (invalid('name')) {
+          <small id="erro-nome">Escreva seu nome ou apelido.</small>
+        }
+      </div>
+      <div class="field">
+        <label for="contato-assunto">Assunto</label>
+        <select class="input" id="contato-assunto" formControlName="topic">
+          @for (topic of topics; track topic) {
+            <option [value]="topic">{{ topic }}</option>
+          }
+        </select>
+      </div>
+      <div class="field">
+        <label for="contato-mensagem">Mensagem</label>
+        <textarea
+          class="input"
+          id="contato-mensagem"
+          formControlName="message"
+          rows="5"
+          maxlength="2000"
+          [attr.aria-invalid]="invalid('message')"
+          [attr.aria-describedby]="invalid('message') ? 'erro-mensagem' : null"
+        ></textarea>
+        @if (invalid('message')) {
+          <small id="erro-mensagem">Escreva sua mensagem antes de continuar.</small>
+        }
+      </div>
+      <button class="btn" type="submit">Continuar no GitHub</button>
+    </form>
+  </div>
+</section>

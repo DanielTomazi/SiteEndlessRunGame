@@ -1,0 +1,219 @@
+header {
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  transition: background-color 0.3s;
+
+  &.solid {
+    background: var(--night);
+  }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header);
+  padding-inline: var(--gutter);
+  position: relative;
+  z-index: 1;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-right: auto;
+  font: 400 1.375rem/1 var(--display);
+  text-decoration: none;
+  white-space: nowrap;
+
+  img {
+    transition: rotate 0.5s var(--ease);
+  }
+
+  &:hover img {
+    rotate: -16deg;
+  }
+}
+
+nav ul {
+  display: flex;
+  gap: 0.25rem;
+}
+
+nav a {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 0.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: rgb(243 238 251 / 12%);
+  }
+
+  &.active {
+    color: var(--pumpkin);
+  }
+}
+
+.play {
+  min-height: 2.6rem;
+  padding: 0.4rem 1.2rem 0.5rem;
+  font-size: 1.0625rem;
+  box-shadow: 0 4px 0 var(--edge);
+}
+
+/* Progresso da leitura: Pumpkin corre pela borda do cabeçalho conforme a página rola. */
+.track {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  opacity: 0;
+  transition: opacity 0.3s;
+
+  .solid & {
+    opacity: 1;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--pumpkin);
+    transform: scaleX(var(--progress));
+    transform-origin: left;
+  }
+}
+
+.runner {
+  position: absolute;
+  bottom: 2px;
+  left: calc(var(--progress) * (100% - 1.1rem));
+  height: 1.45rem;
+}
+
+.menu-button,
+.close {
+  display: grid;
+  place-content: center;
+  gap: 7px;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: rgb(20 15 34 / 55%);
+
+  span {
+    width: 1.35rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--moon);
+  }
+}
+
+.menu-button {
+  display: none;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 5.5rem var(--gutter) 2rem;
+  border: 0;
+  background: var(--pumpkin);
+  color: var(--night);
+  overflow-y: auto;
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    animation: open 0.45s var(--ease);
+  }
+
+  li a {
+    display: block;
+    padding-block: 0.45rem;
+    font: 400 clamp(2.25rem, 11vw, 3.5rem) / 1.05 var(--display);
+    text-decoration: none;
+  }
+
+  .active {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.18em;
+  }
+
+  .btn {
+    --face: var(--night);
+    --edge: #a95300;
+    --ink: var(--moon);
+  }
+
+  :focus-visible {
+    outline-color: var(--night);
+  }
+}
+
+.close {
+  position: absolute;
+  top: 0.875rem;
+  right: var(--gutter);
+  background: var(--night);
+  gap: 0;
+
+  span:first-child {
+    rotate: 45deg;
+    translate: 0 1.5px;
+  }
+
+  span:last-child {
+    rotate: -45deg;
+    translate: 0 -1.5px;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: circle(0 at calc(100% - 3rem) 2.2rem);
+  }
+  to {
+    clip-path: circle(150% at calc(100% - 3rem) 2.2rem);
+  }
+}
+
+@media (max-width: 64rem) {
+  nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: grid;
+  }
+
+  .bar {
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .play {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu[open] {
+    animation: none;
+  }
+}

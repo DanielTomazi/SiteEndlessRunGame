@@ -1,0 +1,64 @@
+<section
+  id="sobre"
+  [class]="current().id"
+  [style.--tilt-x]="tilt()[0]"
+  [style.--tilt-y]="tilt()[1]"
+  (pointermove)="onPointer($event)"
+  (pointerleave)="tilt.set([0, 0])"
+>
+  <div class="wrap">
+    <h2 class="rise">Quem corre nesta noite</h2>
+
+    <div class="tabs" role="tablist" aria-label="Personagens" (keydown)="onKey($event)">
+      @for (character of characters; track character.id) {
+        <button
+          #tab
+          type="button"
+          role="tab"
+          [id]="'aba-' + character.id"
+          aria-controls="painel-personagem"
+          [attr.aria-selected]="index() === $index"
+          [tabindex]="index() === $index ? 0 : -1"
+          (click)="index.set($index)"
+        >
+          <span class="portrait" [class]="character.id"
+            ><img [src]="character.image" alt="" loading="lazy"
+          /></span>
+          {{ character.name }}
+        </button>
+      }
+    </div>
+
+    <div
+      class="panel"
+      id="painel-personagem"
+      role="tabpanel"
+      [attr.aria-labelledby]="'aba-' + current().id"
+    >
+      @for (character of [current()]; track character.id) {
+        <div class="figure">
+          <img
+            [src]="character.image"
+            [width]="character.width"
+            [height]="character.height"
+            [alt]="character.name + ', ' + character.epithet"
+          />
+        </div>
+        <div class="text">
+          <h3>
+            {{ character.name }} <span>{{ character.epithet }}</span>
+          </h3>
+          <p>{{ character.description }}</p>
+          <dl>
+            @for (fact of character.facts; track fact.label) {
+              <div>
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
+              </div>
+            }
+          </dl>
+        </div>
+      }
+    </div>
+  </div>
+</section>

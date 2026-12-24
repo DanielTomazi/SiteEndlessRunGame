@@ -1,0 +1,99 @@
+<section id="como-jogar">
+  <div class="wrap">
+    <h2 class="rise">Aprenda em dez segundos</h2>
+    <p class="lead rise">
+      Jack vem pelo chão: pule. Vortex vem pelo ar: rasteje. Teste aqui mesmo antes de encarar o
+      jogo completo.
+    </p>
+
+    <div class="screen" [class.live]="state() === 'running'">
+      <canvas
+        #canvas
+        tabindex="-1"
+        role="img"
+        aria-label="Treino jogável de Pumpkin Run"
+        (pointerdown)="touchStart($event)"
+        (pointermove)="touchMove($event)"
+        (pointerup)="touchEnd()"
+      ></canvas>
+
+      <p class="score" aria-hidden="true">
+        <strong>{{ score() }}</strong> <span>Recorde {{ best() }}</span>
+      </p>
+
+      @if (state() !== 'running') {
+        <div class="overlay">
+          <p aria-live="polite">
+            @switch (state()) {
+              @case ('over') {
+                Você fez {{ score() }} pontos
+              }
+              @case ('paused') {
+                Treino pausado
+              }
+              @default {
+                Pronto para correr?
+              }
+            }
+          </p>
+          <button class="btn" type="button" (click)="play()">
+            {{
+              state() === 'over'
+                ? 'Tentar de novo'
+                : state() === 'paused'
+                  ? 'Continuar'
+                  : 'Começar treino'
+            }}
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="controls">
+      <div class="control">
+        <div class="keys">
+          <button
+            type="button"
+            class="key"
+            aria-label="Pular, seta para cima"
+            [class.pressed]="jumping()"
+            (pointerdown)="jump(true)"
+            (pointerup)="jump(false)"
+            (pointerleave)="jumping.set(false)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" /></svg>
+          </button>
+          <button
+            type="button"
+            class="key space"
+            aria-label="Pular, barra de espaço"
+            [class.pressed]="jumping()"
+            (pointerdown)="jump(true)"
+            (pointerup)="jump(false)"
+            (pointerleave)="jumping.set(false)"
+          >
+            Espaço
+          </button>
+        </div>
+        <p><strong>Pular.</strong> No celular, toque na tela.</p>
+      </div>
+      <div class="control">
+        <div class="keys">
+          <button
+            type="button"
+            class="key"
+            aria-label="Rastejar, seta para baixo"
+            [class.pressed]="sliding()"
+            (pointerdown)="slide(true)"
+            (pointerup)="slide(false)"
+            (pointerleave)="slide(false)"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7" /></svg>
+          </button>
+        </div>
+        <p><strong>Rastejar.</strong> No celular, deslize o dedo para baixo.</p>
+      </div>
+    </div>
+    <p class="note">A pontuação do treino fica só neste navegador e não entra no ranking.</p>
+  </div>
+</section>

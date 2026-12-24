@@ -1,0 +1,30 @@
+<section class="stage" id="inicio" #section>
+  <div class="backdrop" aria-hidden="true">
+    <canvas #canvas [class.ready]="ready()"></canvas>
+  </div>
+
+  <div class="scroll">
+    <div class="hero">
+      <div class="wrap">
+        <h1>Corra, ou a noite nunca mais acaba</h1>
+        <p>
+          Pumpkin Run é um endless runner de navegador. Desvie dos inimigos, aguente o máximo que
+          puder e dispute o topo do ranking.
+        </p>
+        <div class="actions">
+          <a class="btn" [href]="gameUrl">Jogar agora</a>
+          <a class="btn btn--quiet" routerLink="/" fragment="como-jogar">Treinar aqui</a>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="visually-hidden">A lenda</h2>
+    @for (line of legend; track $index) {
+      <div class="beat">
+        <div class="wrap">
+          <p>{{ line }}</p>
+        </div>
+      </div>
+    }
+  </div>
+</section>

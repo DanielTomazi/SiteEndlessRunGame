@@ -1,0 +1,63 @@
+<header [class.solid]="scroll.y() > 40 || !onHome()">
+  <div class="bar">
+    <a class="brand" routerLink="/" fragment="inicio" aria-label="Pumpkin Run, início">
+      <img src="favicon.png" alt="" width="38" height="38" />
+      <span>Pumpkin Run</span>
+    </a>
+
+    <nav aria-label="Principal">
+      <ul>
+        @for (section of sections; track section.fragment) {
+          <li>
+            <a
+              routerLink="/"
+              [fragment]="section.fragment"
+              [class.active]="active() === section.fragment"
+              [attr.aria-current]="active() === section.fragment ? 'true' : null"
+              >{{ section.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <a class="btn play" [href]="gameUrl">Jogar</a>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="Abrir menu"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="openMenu()"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+
+  @if (onHome()) {
+    <div class="track" aria-hidden="true" [style.--progress]="scroll.progress()">
+      <app-sprite class="runner" name="pumpkinRun" [playing]="scroll.scrolling()" />
+    </div>
+  }
+</header>
+
+<dialog #menu class="menu" aria-label="Menu" (close)="menuOpen.set(false)">
+  <button class="close" type="button" aria-label="Fechar menu" (click)="closeMenu()">
+    <span></span><span></span>
+  </button>
+  <ul>
+    @for (section of sections; track section.fragment) {
+      <li>
+        <a
+          routerLink="/"
+          [fragment]="section.fragment"
+          [class.active]="active() === section.fragment"
+          (click)="closeMenu()"
+          >{{ section.label }}</a
+        >
+      </li>
+    }
+  </ul>
+  <a class="btn" [href]="gameUrl">Jogar agora</a>
+</dialog>
